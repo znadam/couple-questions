@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>彼此 · 每次相见的一问</title>
+  <meta name="description" content="每次打开自动弹出一个情侣之间的走心提问，审视回顾感情，保持温度，持续升温。" />
+  <meta name="theme-color" content="#FAF6F2" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#181514" media="(prefers-color-scheme: dark)" />
+  <style>
+    :root {
+      --bg: #FAF6F2;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F3ECE5;
+      --text: #2B2320;
+      --text-secondary: #6E625C;
+      --text-muted: #9C8F88;
+      --border: rgba(43, 35, 32, 0.09);
+      --accent: #C86452;
+      --accent-soft: rgba(200, 100, 82, 0.12);
+      --accent-hover: #B25241;
+      --amber: #C98A2E;
+      --amber-soft: rgba(201, 138, 46, 0.14);
+      --green: #4E8A68;
+      --green-soft: rgba(78, 138, 104, 0.14);
+      --shadow-sm: 0 2px 10px rgba(43, 35, 32, 0.05);
+      --shadow-lg: 0 24px 60px rgba(43, 35, 32, 0.18);
+      --backdrop: rgba(28, 22, 20, 0.48);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161312;
+        --bg-elevated: #221D1B;
+        --bg-subtle: #2C2522;
+        --text: #F5EFEA;
+        --text-secondary: #B7AAA2;
+        --text-muted: #847770;
+        --border: rgba(245, 239, 234, 0.1);
+        --accent: #E27D6B;
+        --accent-soft: rgba(226, 125, 107, 0.16);
+        --accent-hover: #EC9180;
+        --amber: #E4A84E;
+        --amber-soft: rgba(228, 168, 78, 0.16);
+        --green: #6EB08A;
+        --green-soft: rgba(110, 176, 138, 0.16);
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+        --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.55);
+        --backdrop: rgba(0, 0, 0, 0.66);
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover { background: var(--bg-subtle); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(200, 100, 82, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-amber.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(201, 138, 46, 0.35);
+    }
+
+    .btn-green.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(78, 138, 104, 0.35);
+    }
+
+    /* Stats */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    /* Filters */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: var(--text-muted); }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover { background: var(--bg-subtle); color: var(--text); }
+    .pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .q-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(200, 100, 82, 0.35);
+    }
+
+    .q-card.done { opacity: 0.68; }
+
+    .q-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .q-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .q-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .mini-tag.tonight { background: var(--amber-soft); color: var(--amber); }
+    .mini-tag.done { background: var(--green-soft); color: var(--green); }
+    .mini-tag.note { background: var(--bg-subtle); color: var(--text-secondary); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .link-btn:hover { color: var(--accent); }
+
+    /* Modal Popup */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 26px 24px 22px;
+      transform: translateY(14px) scale(0.98);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-kicker {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .close-btn:hover { color: var(--text); }
+
+    .modal-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-question {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-box {
+      margin-top: 14px;
+      display: none;
+    }
+
+    .note-box.visible { display: block; }
+
+    .note-box textarea {
+      width: 100%;
+      min-height: 84px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+
+    .note-box textarea:focus { border-color: var(--accent); }
+
+    .note-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 560px) {
+      .brand h1 { font-size: 24px; }
+      .modal-question { font-size: 19px; }
+      .modal-actions { grid-template-columns: 1fr; }
+      .stats-bar { gap: 8px; }
+      .stat-card { padding: 12px; }
+      .stat-value { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>彼此 · 每次相见的一问</h1>
+        <p>每次打开自动弹出一个提问，审视回顾感情，保持温度，持续升温。</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary" id="btn-draw">抽取今日一问</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">已聊过</div>
+        <div class="stat-value" id="stat-done">0 / 60</div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">今晚聊 · 收藏</div>
+        <div class="stat-value" id="stat-tonight">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">聊天小记</div>
+        <div class="stat-value" id="stat-notes">0</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input type="search" class="search-box" id="search-input" placeholder="搜索关键词，例如：拥抱、旅行、压力、5年后…" />
+      <div class="pills" id="category-pills"></div>
+    </section>
+
+    <main class="grid" id="question-grid"></main>
+
+    <footer>
+      <span>数据仅保存在当前设备本地 · <a href="./questions.json" target="_blank" rel="noopener">查看 JSON 题库</a></span>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="toggle-auto-popup" checked />
+          每次打开自动弹窗
+        </label>
+        <button class="link-btn" id="btn-reset">重置记录</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Auto Popup Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-question">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-kicker" id="modal-kicker">今日随机提问 · 向彼此发问</span>
+        <button class="close-btn" id="btn-close-modal" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-meta">
+        <span class="badge" id="modal-category"></span>
+        <span class="q-num" id="modal-num"></span>
+      </div>
+      <div class="modal-question" id="modal-question">加载中…</div>
+
+      <div class="modal-actions">
+        <button class="btn" id="btn-shuffle">换一题</button>
+        <button class="btn btn-amber" id="btn-tonight">今晚聊</button>
+        <button class="btn btn-green" id="btn-done">已聊过</button>
+      </div>
+
+      <div class="modal-secondary">
+        <button class="link-btn" id="btn-toggle-note">写下聊天小记</button>
+        <button class="link-btn" id="btn-copy">复制问题发给TA</button>
+      </div>
+
+      <div class="note-box" id="note-box">
+        <textarea id="note-input" placeholder="随手记下你们今天的回答、约定或触动的瞬间…"></textarea>
+        <div class="note-hint">
+          <span id="note-status">自动保存在本地浏览器</span>
+          <span id="note-date"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'couple_questions_state_v1';
+    const CATEGORIES = [
+      { key: 'all', label: '全部 (60)' },
+      { key: 'memories', label: '时光回放' },
+      { key: 'checkin', label: '情绪温度计' },
+      { key: 'gratitude', label: '日常微光' },
+      { key: 'romance', label: '亲密升温' },
+      { key: 'discovery', label: '持续了解' },
+      { key: 'future', label: '未来画卷' },
+      { key: 'tonight', label: '今晚聊' },
+      { key: 'done', label: '已聊过' }
+    ];
+
+    let questions = [];
+    let currentQuestion = null;
+    let activeFilter = 'all';
+    let searchTerm = '';
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            done: Array.isArray(parsed.done) ? parsed.done : [],
+            tonight: Array.isArray(parsed.tonight) ? parsed.tonight : [],
+            notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {},
+            autoPopup: parsed.autoPopup !== false
+          };
+        }
+      } catch (e) {}
+      return { done: [], tonight: [], notes: {}, autoPopup: true };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function isWeekendOrFriday() {
+      const day = new Date().getDay();
+      return day === 5 || day === 6 || day === 0;
+    }
+
+    function pickWeightedQuestion(excludeId = null) {
+      let pool = questions.filter(q => !state.done.includes(q.id) && q.id !== excludeId);
+      if (pool.length === 0) {
+        pool = questions.filter(q => q.id !== excludeId);
+      }
+      if (pool.length === 0) return questions[0];
+
+      const relaxedDay = isWeekendOrFriday();
+      const weights = pool.map(q => {
+        if (q.categoryKey === 'checkin' && relaxedDay) return 3;
+        return q.weight || 2;
+      });
+      const total = weights.reduce((a, b) => a + b, 0);
+      let r = Math.random() * total;
+      for (let i = 0; i < pool.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return pool[i];
+      }
+      return pool[pool.length - 1];
+    }
+
+    function openModal(q, kickerText = '今日随机提问 · 向彼此发问') {
+      if (!q) return;
+      currentQuestion = q;
+      document.getElementById('modal-kicker').textContent = kickerText;
+      document.getElementById('modal-category').textContent = q.category;
+      document.getElementById('modal-num').textContent = `#${String(q.id).padStart(2, '0')} / ${questions.length}`;
+      document.getElementById('modal-question').textContent = q.question;
+
+      const isTonight = state.tonight.includes(q.id);
+      const isDone = state.done.includes(q.id);
+      const btnTonight = document.getElementById('btn-tonight');
+      const btnDone = document.getElementById('btn-done');
+
+      btnTonight.classList.toggle('active', isTonight);
+      btnTonight.textContent = isTonight ? '已收藏 · 今晚聊' : '今晚聊';
+      btnDone.classList.toggle('active', isDone);
+      btnDone.textContent = isDone ? '已聊过 ✓' : '已聊过';
+
+      const savedNote = state.notes[q.id];
+      const noteBox = document.getElementById('note-box');
+      const noteInput = document.getElementById('note-input');
+      const noteDate = document.getElementById('note-date');
+      noteInput.value = savedNote ? savedNote.text : '';
+      noteDate.textContent = savedNote ? `更新于 ${savedNote.updatedAt}` : '';
+      noteBox.classList.toggle('visible', Boolean(savedNote && savedNote.text));
+
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function renderStats() {
+      const total = questions.length || 60;
+      const doneCount = state.done.length;
+      const tonightCount = state.tonight.length;
+      const noteCount = Object.values(state.notes).filter(n => n && n.text && n.text.trim()).length;
+
+      document.getElementById('stat-done').textContent = `${doneCount} / ${total}`;
+      document.getElementById('progress-fill').style.width = `${Math.round((doneCount / total) * 100)}%`;
+      document.getElementById('stat-tonight').textContent = tonightCount;
+      document.getElementById('stat-notes').textContent = noteCount;
+    }
+
+    function renderPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'pill' + (activeFilter === cat.key ? ' active' : '');
+        let label = cat.label;
+        if (cat.key === 'tonight') label = `今晚聊 (${state.tonight.length})`;
+        if (cat.key === 'done') label = `已聊过 (${state.done.length})`;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          activeFilter = cat.key;
+          renderPills();
+          renderGrid();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('question-grid');
+      const filtered = questions.filter(q => {
+        if (activeFilter === 'tonight' && !state.tonight.includes(q.id)) return false;
+        if (activeFilter === 'done' && !state.done.includes(q.id)) return false;
+        if (!['all', 'tonight', 'done'].includes(activeFilter) && q.categoryKey !== activeFilter) return false;
+        if (searchTerm) {
+          const s = searchTerm.toLowerCase();
+          return q.question.toLowerCase().includes(s) || q.category.toLowerCase().includes(s);
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">当前筛选下还没有问题，换个分类或清空搜索试试。</div>';
+        return;
+      }
+
+      grid.innerHTML = '';
+      filtered.forEach(q => {
+        const isDone = state.done.includes(q.id);
+        const isTonight = state.tonight.includes(q.id);
+        const hasNote = Boolean(state.notes[q.id] && state.notes[q.id].text && state.notes[q.id].text.trim());
+
+        const card = document.createElement('article');
+        card.className = 'q-card' + (isDone ? ' done' : '');
+        card.innerHTML = `
+          <div>
+            <div class="q-card-top">
+              <span class="badge">${q.tag}</span>
+              <span class="q-num">#${String(q.id).padStart(2, '0')}</span>
+            </div>
+            <p class="q-text" style="margin-top:12px;">${q.question}</p>
+          </div>
+          <div class="q-card-footer">
+            <span>点击展开</span>
+            <div class="status-icons">
+              ${isTonight ? '<span class="mini-tag tonight">今晚聊</span>' : ''}
+              ${isDone ? '<span class="mini-tag done">已聊过</span>' : ''}
+              ${hasNote ? '<span class="mini-tag note">有小记</span>' : ''}
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openModal(q, '问题详情 · 随时聊聊'));
+        grid.appendChild(card);
+      });
+    }
+
+    function refreshAll() {
+      renderStats();
+      renderPills();
+      renderGrid();
+    }
+
+    // Event Listeners
+    document.getElementById('btn-draw').addEventListener('click', () => {
+      openModal(pickWeightedQuestion(currentQuestion ? currentQuestion.id : null));
+    });
+
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    document.getElementById('btn-shuffle').addEventListener('click', () => {
+      openModal(pickWeightedQuestion(currentQuestion ? currentQuestion.id : null));
+    });
+
+    document.getElementById('btn-tonight').addEventListener('click', () => {
+      if (!currentQuestion) return;
+      const idx = state.tonight.indexOf(currentQuestion.id);
+      if (idx >= 0) {
+        state.tonight.splice(idx, 1);
+        showToast('已移出「今晚聊」');
+      } else {
+        state.tonight.push(currentQuestion.id);
+        showToast('已加入「今晚聊」收藏');
+      }
+      saveState();
+      openModal(currentQuestion, document.getElementById('modal-kicker').textContent);
+      refreshAll();
+    });
+
+    document.getElementById('btn-done').addEventListener('click', () => {
+      if (!currentQuestion) return;
+      const idx = state.done.indexOf(currentQuestion.id);
+      if (idx >= 0) {
+        state.done.splice(idx, 1);
+        showToast('已取消「已聊过」标记');
+      } else {
+        state.done.push(currentQuestion.id);
+        showToast('太棒了，已标记为「已聊过」');
+      }
+      saveState();
+      openModal(currentQuestion, document.getElementById('modal-kicker').textContent);
+      refreshAll();
+    });
+
+    document.getElementById('btn-toggle-note').addEventListener('click', () => {
+      const box = document.getElementById('note-box');
+      box.classList.toggle('visible');
+      if (box.classList.contains('visible')) {
+        document.getElementById('note-input').focus();
+      }
+    });
+
+    document.getElementById('note-input').addEventListener('input', (e) => {
+      if (!currentQuestion) return;
+      const text = e.target.value;
+      const today = new Date().toISOString().slice(0, 10);
+      if (text.trim()) {
+        state.notes[currentQuestion.id] = { text, updatedAt: today };
+        document.getElementById('note-date').textContent = `更新于 ${today}`;
+      } else {
+        delete state.notes[currentQuestion.id];
+        document.getElementById('note-date').textContent = '';
+      }
+      saveState();
+      refreshAll();
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      if (!currentQuestion) return;
+      const text = `【${currentQuestion.tag}】${currentQuestion.question}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('已复制，快发给TA吧');
+      } catch (e) {
+        showToast('复制失败，请手动长按选中');
+      }
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchTerm = e.target.value.trim();
+      renderGrid();
+    });
+
+    const autoPopupCheckbox = document.getElementById('toggle-auto-popup');
+    autoPopupCheckbox.checked = state.autoPopup;
+    autoPopupCheckbox.addEventListener('change', (e) => {
+      state.autoPopup = e.target.checked;
+      saveState();
+      showToast(state.autoPopup ? '已开启每次打开自动弹窗' : '已关闭自动弹窗');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      if (confirm('确定要清空所有「已聊过」、「今晚聊」和聊天小记吗？')) {
+        state = { done: [], tonight: [], notes: {}, autoPopup: state.autoPopup };
+        saveState();
+        refreshAll();
+        showToast('已重置全部记录');
+      }
+    });
+
+    // Init
+    async function init() {
+      try {
+        const res = await fetch('./questions.json');
+        if (!res.ok) throw new Error('Failed to load questions.json');
+        questions = await res.json();
+        refreshAll();
+        if (state.autoPopup) {
+          openModal(pickWeightedQuestion(), '欢迎回来 · 每次相见的一问');
+        }
+      } catch (err) {
+        document.getElementById('question-grid').innerHTML =
+          '<div class="empty-state">题库加载失败，请刷新页面重试。</div>';
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
